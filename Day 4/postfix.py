@@ -16,8 +16,11 @@ for i in range(len(s)):
     elif s[i] == '(':
         t.append(s[i])
     elif s[i] == ')':
-        while s[i] != '(':
+        while t and t[-1] != '(':
             r += t.pop()
+
+        if t:
+            t.pop()
     elif s[i] in '+-*/^':
         while t and t[-1] != '(' and (
             d[t[-1]] > d[s[i]] or
@@ -27,6 +30,7 @@ for i in range(len(s)):
 
         t.append(s[i])
 while t:
-    r += t.pop()
-
+    x = t.pop()
+    if x != '(':
+        r += x
 print(r)
